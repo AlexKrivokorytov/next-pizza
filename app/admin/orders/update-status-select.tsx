@@ -29,9 +29,13 @@ export function UpdateStatusSelect({ orderId, currentStatus }: Props) {
       onChange={handleChange}
       disabled={isPending}
       className={`h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 ${
-        currentStatus === 'SUCCEEDED' ? 'text-green-600 font-bold' :
-        currentStatus === 'PENDING' ? 'text-yellow-600 font-bold' :
-        currentStatus === 'CANCELED' ? 'text-red-600 font-bold' : ''
+        currentStatus === 'SUCCEEDED'
+          ? 'text-green-600 font-bold'
+          : currentStatus === 'PENDING'
+            ? 'text-yellow-600 font-bold'
+            : currentStatus === 'CANCELED'
+              ? 'text-red-600 font-bold'
+              : ''
       }`}
     >
       <option value="PENDING">PENDING</option>

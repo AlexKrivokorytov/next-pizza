@@ -10,9 +10,9 @@ export default async function AdminUsersPage() {
     },
     include: {
       orders: {
-        select: { id: true }
-      }
-    }
+        select: { id: true },
+      },
+    },
   });
 
   return (
@@ -32,17 +32,32 @@ export default async function AdminUsersPage() {
               <table className="w-full caption-bottom text-sm">
                 <thead className="[&_tr]:border-b">
                   <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">ID</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Name</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Email</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Orders</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Registered</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Role</th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      ID
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Name
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Email
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Orders
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Registered
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Role
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="[&_tr:last-child]:border-0">
                   {users.map((user) => (
-                    <tr key={user.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                    <tr
+                      key={user.id}
+                      className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+                    >
                       <td className="p-4 align-middle font-medium">#{user.id}</td>
                       <td className="p-4 align-middle font-medium">{user.fullName}</td>
                       <td className="p-4 align-middle">{user.email}</td>

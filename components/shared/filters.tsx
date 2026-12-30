@@ -14,7 +14,13 @@ interface FiltersProps {
   className?: string;
 }
 
-const CategoryVariantsFilter = ({ categoryName, filters }: { categoryName?: string; filters: ReturnProps }) => {
+const CategoryVariantsFilter = ({
+  categoryName,
+  filters,
+}: {
+  categoryName?: string;
+  filters: ReturnProps;
+}) => {
   if (categoryName === 'Pizzas') {
     return (
       <>
@@ -98,7 +104,13 @@ const CategoryVariantsFilter = ({ categoryName, filters }: { categoryName?: stri
   return null;
 };
 
-const PriceRangeFilter = ({ filters, isDarkPurple }: { filters: ReturnProps; isDarkPurple: boolean }) => {
+const PriceRangeFilter = ({
+  filters,
+  isDarkPurple,
+}: {
+  filters: ReturnProps;
+  isDarkPurple: boolean;
+}) => {
   const updatePrices = (prices: number[]) => {
     filters.setPrices('priceFrom', prices[0]);
     filters.setPrices('priceTo', prices[1]);
@@ -112,7 +124,12 @@ const PriceRangeFilter = ({ filters, isDarkPurple }: { filters: ReturnProps; isD
   };
 
   return (
-    <div className={cn('mt-5 border-y py-6 pb-7', isDarkPurple ? 'border-y-gray-700' : 'border-y-orange-200')}>
+    <div
+      className={cn(
+        'mt-5 border-y py-6 pb-7',
+        isDarkPurple ? 'border-y-gray-700' : 'border-y-orange-200',
+      )}
+    >
       <p className={cn('mb-3 font-bold', isDarkPurple ? 'text-foreground' : 'text-orange-900')}>
         Price range
       </p>
@@ -176,7 +193,7 @@ export const Filters: React.FC<FiltersProps> = ({ className, categories }) => {
   const { theme } = useTheme();
   const isDarkPurple = theme === 'dark-purple';
   const activeCategoryId = useCategoryStore((state) => state.activeId);
-  
+
   // Use passed categories or fallback to constants (where id = index + 1)
   const sourceCategories = categories || defaultCategories.map((c, i) => ({ id: i + 1, ...c }));
   const activeCategoryName = sourceCategories.find((c) => c.id === activeCategoryId)?.name;
@@ -201,7 +218,7 @@ export const Filters: React.FC<FiltersProps> = ({ className, categories }) => {
       <Title text="Filtering" size="sm" className="mb-5 font-bold" />
 
       <CategoryVariantsFilter categoryName={activeCategoryName} filters={filters} />
-      
+
       <PriceRangeFilter filters={filters} isDarkPurple={isDarkPurple} />
 
       <CheckboxFiltersGroup

@@ -5,7 +5,7 @@ export default function Loading() {
   return (
     <Container className="mt-10">
       <Title text="Pizzas" size="lg" className="font-extrabold mb-8" />
-      
+
       {/* Top Bar Skeleton */}
       <div className="flex gap-2 mb-10 overflow-hidden">
         {[1, 2, 3, 4, 5].map((i) => (

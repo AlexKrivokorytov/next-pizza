@@ -3,7 +3,13 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { updateProfile } from '@/lib/actions/profile';
 import { User, PaymentMethod } from '@prisma/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,14 +24,14 @@ interface ProfileFormProps {
 export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark-purple';
-  
+
   const [isPending, startTransition] = React.useTransition();
   const [fullName, setFullName] = React.useState(user.fullName || '');
   const [password, setPassword] = React.useState('');
   const [phone, setPhone] = React.useState(user.phone || '');
   const [address, setAddress] = React.useState(user.address || '');
   const [defaultPaymentMethod, setDefaultPaymentMethod] = React.useState<PaymentMethod | undefined>(
-    user.defaultPaymentMethod || undefined
+    user.defaultPaymentMethod || undefined,
   );
 
   const [message, setMessage] = React.useState('');
@@ -67,7 +73,12 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
         </div>
       )}
 
-      <Card className={cn("overflow-hidden transition-all duration-200 hover:shadow-md", isDark ? 'bg-secondary/20' : 'bg-white')}>
+      <Card
+        className={cn(
+          'overflow-hidden transition-all duration-200 hover:shadow-md',
+          isDark ? 'bg-secondary/20' : 'bg-white',
+        )}
+      >
         <CardHeader className="border-b bg-muted/20 pb-4">
           <div className="flex items-center gap-2">
             <UserCircle className="w-5 h-5 text-primary" />
@@ -79,27 +90,29 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <label className="text-sm font-medium">Full Name</label>
-              <Input 
-                required 
-                value={fullName} 
-                onChange={(e) => setFullName(e.target.value)} 
-                placeholder="Enter your full name" 
+              <Input
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Enter your full name"
                 disabled={isPending}
                 className="transition-all focus:ring-2 focus:ring-primary/20"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-muted-foreground">Email Address (Read-only)</label>
+              <label className="text-sm font-medium text-muted-foreground">
+                Email Address (Read-only)
+              </label>
               <Input value={user.email} disabled className="bg-muted" />
             </div>
           </div>
           <div className="space-y-2 pt-2 border-t border-border/50">
             <label className="text-sm font-medium">New Password</label>
-            <Input 
-              type="password" 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)} 
-              placeholder="Leave empty to keep current password" 
+            <Input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Leave empty to keep current password"
               disabled={isPending}
               className="max-w-md transition-all focus:ring-2 focus:ring-primary/20"
             />
@@ -107,7 +120,12 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
         </CardContent>
       </Card>
 
-      <Card className={cn("overflow-hidden transition-all duration-200 hover:shadow-md", isDark ? 'bg-secondary/20' : 'bg-white')}>
+      <Card
+        className={cn(
+          'overflow-hidden transition-all duration-200 hover:shadow-md',
+          isDark ? 'bg-secondary/20' : 'bg-white',
+        )}
+      >
         <CardHeader className="border-b bg-muted/20 pb-4">
           <div className="flex items-center gap-2">
             <MapPin className="w-5 h-5 text-primary" />
@@ -118,21 +136,21 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
         <CardContent className="space-y-4 pt-6">
           <div className="space-y-2">
             <label className="text-sm font-medium">Phone Number</label>
-            <Input 
+            <Input
               type="tel"
-              value={phone} 
-              onChange={(e) => setPhone(e.target.value)} 
-              placeholder="+1 (555) 000-0000" 
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="+1 (555) 000-0000"
               disabled={isPending}
               className="max-w-md transition-all focus:ring-2 focus:ring-primary/20"
             />
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">Delivery Address</label>
-            <Input 
-              value={address} 
-              onChange={(e) => setAddress(e.target.value)} 
-              placeholder="123 Pizza Street, Apt 4B" 
+            <Input
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="123 Pizza Street, Apt 4B"
               disabled={isPending}
               className="transition-all focus:ring-2 focus:ring-primary/20"
             />
@@ -140,7 +158,12 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
         </CardContent>
       </Card>
 
-      <Card className={cn("overflow-hidden transition-all duration-200 hover:shadow-md", isDark ? 'bg-secondary/20' : 'bg-white')}>
+      <Card
+        className={cn(
+          'overflow-hidden transition-all duration-200 hover:shadow-md',
+          isDark ? 'bg-secondary/20' : 'bg-white',
+        )}
+      >
         <CardHeader className="border-b bg-muted/20 pb-4">
           <div className="flex items-center gap-2">
             <CreditCard className="w-5 h-5 text-primary" />
@@ -151,8 +174,8 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
         <CardContent className="space-y-4 pt-6">
           <div className="space-y-2 max-w-sm">
             <label className="text-sm font-medium">Default Payment Method</label>
-            <Select 
-              value={defaultPaymentMethod || ''} 
+            <Select
+              value={defaultPaymentMethod || ''}
               onValueChange={(val) => setDefaultPaymentMethod(val as PaymentMethod)}
               disabled={isPending}
             >
@@ -168,12 +191,12 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ user }) => {
         </CardContent>
       </Card>
 
-      <div className="flex justify-end pt-4">
-        <Button 
-          type="submit" 
-          disabled={isPending} 
+      <div className="flex justify-between pt-4">
+        <Button
+          type="submit"
+          disabled={isPending}
           size="lg"
-          className="w-full sm:w-auto px-8 gap-2 font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all active:scale-[0.98]"
+          className="w-full sm:w-auto px-8 gap-2 font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all active:scale-[0.98] ml-auto"
         >
           <Save className="w-4 h-4" />
           {isPending ? 'Saving Changes...' : 'Save Profile Changes'}

@@ -1,19 +1,14 @@
 import { Queue } from 'bullmq';
-
-const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
-
-// BullMQ bundles its own ioredis version, so we pass the URL directly
-// to avoid type conflicts between the two ioredis copies.
-const connection = { url: REDIS_URL };
+import { redis } from './redis';
 
 /** Payload for an order receipt email job. */
-export type EmailJobData = 
+export type EmailJobData =
   | { type: 'ORDER_RECEIPT'; orderId: number }
   | { type: 'PROFILE_UPDATE'; email: string; fullName: string };
 
 /** Singleton BullMQ queue for outbound email jobs. */
-const emailQueue = new Queue<EmailJobData>('email', {
-  connection,
+export const emailQueue = new Queue<EmailJobData>('email', {
+  connection: redis as any,
   defaultJobOptions: {
     attempts: 3,
     backoff: {

@@ -32,11 +32,11 @@ export class UserService {
 
     if (data.fullName !== undefined) updateData.fullName = data.fullName;
     if (data.password) updateData.password = hashSync(data.password, 10);
-    
+
     // We allow explicit empty strings to clear the values
     if (data.phone !== undefined) updateData.phone = data.phone;
     if (data.address !== undefined) updateData.address = data.address;
-    
+
     if (data.defaultPaymentMethod !== undefined) {
       updateData.defaultPaymentMethod = data.defaultPaymentMethod;
     }

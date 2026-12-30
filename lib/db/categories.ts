@@ -13,12 +13,19 @@ export interface CategorySearchParams {
 export class CategoryService {
   /**
    * Fetches categories with products filtered by search parameters.
-   * 
+   *
    * @param params Category search filters
    * @returns Array of categories with filtered products
    */
   static async getCategoriesWithProducts(params: CategorySearchParams) {
-    const { priceFrom, priceTo, sizesArr, pizzaTypesArr, ingredientsArr, sortBy = 'popular' } = params;
+    const {
+      priceFrom,
+      priceTo,
+      sizesArr,
+      pizzaTypesArr,
+      ingredientsArr,
+      sortBy = 'popular',
+    } = params;
 
     const priceFilter = {
       ...(priceFrom !== undefined && { gte: priceFrom }),

@@ -50,8 +50,6 @@ export const ProductsGroupList: React.FC<ProductsGroupListProps> = ({
     }
   }, [intersection?.isIntersecting, setActiveCategoryId, categoryId]);
 
-
-
   return (
     <div className={cn('scroll-mt-20', className)} id={title} ref={intersectionRef}>
       <Title text={title} size="lg" className="font-extrabold mb-6" />
@@ -73,7 +71,9 @@ export const ProductsGroupList: React.FC<ProductsGroupListProps> = ({
           </p>
         </div>
       ) : (
-        <div className={cn('grid gap-6', 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', listClassName)}>
+        <div
+          className={cn('grid gap-6', 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', listClassName)}
+        >
           {items.map((product) => (
             <div key={product.id} className="transition-opacity duration-300">
               <ProductCard

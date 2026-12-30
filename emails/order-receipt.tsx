@@ -10,7 +10,7 @@ import {
   Row,
   Column,
   Hr,
-  Img
+  Img,
 } from '@react-email/components';
 import * as React from 'react';
 
@@ -36,26 +36,30 @@ export const OrderReceiptEmail = ({
       <Body style={main}>
         <Container style={container}>
           <Heading style={h1}>Receipt for Order #{orderId}</Heading>
-          
+
+          <Text style={text}>Hi {fullName},</Text>
           <Text style={text}>
-            Hi {fullName},
-          </Text>
-          <Text style={text}>
-            Thanks for ordering from Next Pizza! We've received your payment and are now preparing your delicious food.
+            Thanks for ordering from Next Pizza! We've received your payment and are now preparing
+            your delicious food.
           </Text>
 
           <Section style={receiptSection}>
-            <Heading as="h2" style={h2}>Order Summary</Heading>
-            
+            <Heading as="h2" style={h2}>
+              Order Summary
+            </Heading>
+
             {items.map((item, index) => (
               <Row key={index} style={itemRow}>
                 <Column style={{ width: '64px', paddingRight: '16px' }}>
-                  <Img 
-                    src={item.imageUrl || 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop'} 
-                    width="64" 
-                    height="64" 
+                  <Img
+                    src={
+                      item.imageUrl ||
+                      'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop'
+                    }
+                    width="64"
+                    height="64"
                     style={{ borderRadius: '8px' }}
-                    alt={item.name} 
+                    alt={item.name}
                   />
                 </Column>
                 <Column>
@@ -81,19 +85,18 @@ export const OrderReceiptEmail = ({
           </Section>
 
           <Section style={deliverySection}>
-            <Heading as="h3" style={h3}>Delivery Address</Heading>
+            <Heading as="h3" style={h3}>
+              Delivery Address
+            </Heading>
             <Text style={text}>{address}</Text>
           </Section>
 
-          <Text style={footer}>
-            Next Pizza Inc. • Fresh and Hot Delivery
-          </Text>
+          <Text style={footer}>Next Pizza Inc. • Fresh and Hot Delivery</Text>
         </Container>
       </Body>
     </Html>
   );
 };
-
 
 const main = {
   backgroundColor: '#f6f9fc',

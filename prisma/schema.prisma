@@ -25,6 +25,7 @@ model User {
 
   cart             Cart?
   orders           Order[]
+  favourites       Favourite[]
   verificationCode VerificationCode?
 
   createdAt DateTime @default(now())
@@ -58,6 +59,7 @@ model Product {
   items       ProductItem[]
   category    Category      @relation(fields: [categoryId], references: [id])
   categoryId  Int
+  favourites  Favourite[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -163,6 +165,9 @@ model VerificationCode {
 
 enum OrderStatus {
   PENDING
+  CONFIRMED
+  PREPARING
+  OUT_FOR_DELIVERY
   SUCCEEDED
   CANCELED
 }
@@ -170,4 +175,18 @@ enum OrderStatus {
 enum UserRole {
   USER
   ADMIN
+}
+
+model Favourite {
+  id Int @id @default(autoincrement())
+
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId Int
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
 }

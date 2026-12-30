@@ -23,7 +23,7 @@ interface CartState {
   clearCart: () => void;
 }
 
-const calcTotalAmount = (items: CartItem[]) => 
+const calcTotalAmount = (items: CartItem[]) =>
   Math.round(items.reduce((acc, item) => acc + item.price * item.quantity, 0) * 100) / 100;
 const calcTotalItems = (items: CartItem[]) => items.reduce((acc, item) => acc + item.quantity, 0);
 
@@ -39,10 +39,18 @@ export const useCartStore = create<CartState>()(
         // Check if item exists with same productItemId AND same ingredients
         const existingItem = items.find((i) => {
           if (i.productItemId !== item.productItemId) return false;
-          
-          const existingIngredients = i.ingredients?.map(ing => ing.id).sort().join(',') || '';
-          const newIngredients = item.ingredients?.map(ing => ing.id).sort().join(',') || '';
-          
+
+          const existingIngredients =
+            i.ingredients
+              ?.map((ing) => ing.id)
+              .sort()
+              .join(',') || '';
+          const newIngredients =
+            item.ingredients
+              ?.map((ing) => ing.id)
+              .sort()
+              .join(',') || '';
+
           return existingIngredients === newIngredients;
         });
 

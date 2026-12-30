@@ -5,10 +5,10 @@ import { RefObject, useEffect, useRef } from 'react';
 export function useClickAway<E extends Event = Event>(
   ref: RefObject<HTMLElement | null>,
   onClickAway: (event: E) => void,
-  events: string[] = ['mousedown', 'touchstart']
+  events: string[] = ['mousedown', 'touchstart'],
 ) {
   const savedCallback = useRef(onClickAway);
-  
+
   useEffect(() => {
     savedCallback.current = onClickAway;
   }, [onClickAway]);

@@ -2,7 +2,15 @@ import { redirect } from 'next/navigation';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import Link from 'next/link';
-import { LayoutDashboard, Package, ShoppingCart, Users, Pizza, Carrot } from 'lucide-react';
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  Users,
+  Pizza,
+  Carrot,
+  CreditCard,
+} from 'lucide-react';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 
 export const metadata = {
@@ -17,6 +25,7 @@ const adminLinks = [
   { href: '/admin/categories', label: 'Categories', icon: Package },
   { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
   { href: '/admin/users', label: 'Users', icon: Users },
+  { href: '/admin/stripe-test', label: 'Stripe Test', icon: CreditCard },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -70,9 +79,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </div>
           </div>
         </header>
-        <div className="flex-1 overflow-y-auto p-8 bg-background/50">
-          {children}
-        </div>
+        <div className="flex-1 overflow-y-auto p-8 bg-background/50">{children}</div>
       </main>
     </div>
   );

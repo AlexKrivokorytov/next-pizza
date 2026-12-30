@@ -1,34 +1,19 @@
 import { prisma } from '@/prisma/prisma-client';
-import { User, Prisma } from '@prisma/client';
+import { User } from '@prisma/client';
 
 export class UsersService {
   /**
-   * Fetches all users.
-   * 
-   * @returns Array of users
+   * Fetches all users without sensitive fields such as the password hash.
    */
-  static async getAll(): Promise<User[]> {
-    return prisma.user.findMany();
-  }
-
-  /**
-   * Creates a new user.
-   * 
-   * @param data User creation data
-   * @returns Created user
-   */
-  static async create(data: Omit<Prisma.UserCreateInput, 'verified'>): Promise<User> {
-    return prisma.user.create({
-      data: {
-        ...data,
-        verified: new Date(),
-      },
+  static async getAll() {
+    return prisma.user.findMany({
+      select: { id: true, fullName: true, email: true, role: true, createdAt: true },
     });
   }
 
   /**
    * Finds a user by email.
-   * 
+   *
    * @param email User email
    * @returns User or null
    */
@@ -40,7 +25,7 @@ export class UsersService {
 
   /**
    * Finds a user by ID.
-   * 
+   *
    * @param id User ID
    * @returns User or null
    */

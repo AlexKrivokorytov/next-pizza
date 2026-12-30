@@ -25,9 +25,9 @@ export const SortPopup: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
-  
+
   const selectedSortType = (searchParams.get('sortBy') as SortType) || 'popular';
-  
+
   const { theme } = useTheme();
   const isDarkPurple = theme === 'dark-purple';
 
@@ -37,21 +37,21 @@ export const SortPopup: React.FC = () => {
 
   const handleSortTypeSelect = (sortType: SortType) => {
     setIsOpen(false);
-    
+
     // Parse current params
     const currentParams = qs.parse(searchParams.toString());
-    
+
     // Update sort param
     const newParams = {
       ...currentParams,
       sortBy: sortType,
     };
-    
+
     // Remove if default
     if (sortType === 'popular') {
       delete (newParams as any).sortBy;
     }
-    
+
     const query = qs.stringify(newParams, { skipNulls: true, arrayFormat: 'comma' });
     router.push(`?${query}`, { scroll: false });
   };

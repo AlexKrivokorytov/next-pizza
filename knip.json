@@ -1,9 +1,5 @@
 {
-  "ignore": [
-    "prisma/schema.prisma",
-    "eslint.config.mjs",
-    "providers/session-provider.tsx"
-  ],
+  "ignore": ["prisma/schema.prisma", "eslint.config.mjs", "providers/session-provider.tsx"],
   "ignoreExportsUsedInFile": {
     "interface": true,
     "type": true

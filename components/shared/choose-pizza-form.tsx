@@ -81,7 +81,6 @@ export const ChoosePizzaForm: React.FC<ChoosePizzaFormProps> = ({
   // Update isAvailable to only allow add to cart if the selected combination exists
   const isAvailable = !!selectedPizza;
 
-
   return (
     <div
       className={cn(

@@ -15,7 +15,7 @@ export class EmailService {
       await enqueueProfileUpdate(email, fullName);
     } catch (error) {
       console.error('Failed to dispatch profile update email:', error);
-      // Depending on strictness, we might throw or silently fail. 
+      // Depending on strictness, we might throw or silently fail.
       // For notifications, silent failure on the worker side dispatch is often preferred.
     }
   }

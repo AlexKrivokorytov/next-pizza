@@ -99,15 +99,4 @@ const DialogDescription = React.forwardRef<
 ));
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
-export {
-  Dialog,
-  
-  
-  
-  
-  DialogContent,
-  
-  
-  DialogTitle,
-  
-};
+export { Dialog, DialogContent, DialogTitle };

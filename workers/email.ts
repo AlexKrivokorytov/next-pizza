@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { Worker } from 'bullmq';
 import { Redis } from 'ioredis';
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import { render } from '@react-email/render';
 import React from 'react';
 import { prisma } from '../prisma/prisma-client';
@@ -25,7 +25,7 @@ const connection = new Redis(REDIS_URL, {
  */
 async function sendOrderReceiptEmail(
   orderId: number,
-  transporter: nodemailer.Transporter,
+  transporter: Transporter,
 ): Promise<void> {
   const order = await prisma.order.findUnique({ where: { id: orderId } });
 
@@ -52,14 +52,31 @@ async function sendOrderReceiptEmail(
     html,
   });
 
+  const previewUrl = nodemailer.getTestMessageUrl(info);
+  if (previewUrl) {
+    // Store last 20 preview URLs in Redis list
+    const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379');
+    await redis.lpush(
+      'email_previews',
+      JSON.stringify({
+        url: previewUrl,
+        orderId: orderId,
+        type: 'ORDER_RECEIPT',
+        sentAt: new Date().toISOString(),
+      }),
+    );
+    await redis.ltrim('email_previews', 0, 19); // Keep max 20
+    await redis.disconnect();
+  }
+
   console.log(`[Worker] ✅ Email sent to ${order.email}`);
-  console.log(`[Worker] 🔗 Preview URL: ${nodemailer.getTestMessageUrl(info)}`);
+  console.log(`[Worker] 🔗 Preview URL: ${previewUrl}`);
 }
 
 async function sendProfileUpdateEmail(
   email: string,
   fullName: string,
-  transporter: nodemailer.Transporter,
+  transporter: Transporter,
 ): Promise<void> {
   const info = await transporter.sendMail({
     from: '"Next Pizza" <info@nextpizza.com>',
@@ -72,8 +89,25 @@ async function sendProfileUpdateEmail(
     </div>`,
   });
 
+  const previewUrl = nodemailer.getTestMessageUrl(info);
+  if (previewUrl) {
+    // Store last 20 preview URLs in Redis list
+    const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379');
+    await redis.lpush(
+      'email_previews',
+      JSON.stringify({
+        url: previewUrl,
+        email: email,
+        type: 'PROFILE_UPDATE',
+        sentAt: new Date().toISOString(),
+      }),
+    );
+    await redis.ltrim('email_previews', 0, 19); // Keep max 20
+    await redis.disconnect();
+  }
+
   console.log(`[Worker] ✅ Profile update email sent to ${email}`);
-  console.log(`[Worker] 🔗 Preview URL: ${nodemailer.getTestMessageUrl(info)}`);
+  console.log(`[Worker] 🔗 Preview URL: ${previewUrl}`);
 }
 
 async function main(): Promise<void> {

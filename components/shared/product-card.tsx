@@ -10,6 +10,7 @@ import { useCartStore } from '@/store/cart';
 import { Ingredient } from '@prisma/client';
 import { useTheme } from '@/providers/theme-provider';
 import { cn } from '@/lib/utils';
+import { FavouriteButton } from './favourite-button';
 
 interface ProductCardProps {
   id?: string;
@@ -52,7 +53,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     e.stopPropagation();
 
     addItem({
-      id: crypto.randomUUID(), 
+      id: crypto.randomUUID(),
       productItemId: productItemId || Number(id) || 0,
       name,
       imageUrl,
@@ -61,12 +62,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     });
   };
 
-
-
   return (
     <div className={className}>
       <Link href={`/product/${id}`}>
-        <div className="flex justify-center p-6 bg-secondary rounded-lg h-65">
+        <div className="relative flex justify-center p-6 bg-secondary rounded-lg h-65">
           <Image
             className="w-53.75 h-53.75 object-cover"
             src={imageUrl}
@@ -75,16 +74,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             height={215}
             priority
           />
+          <div className="absolute top-2 right-2">
+            <FavouriteButton productId={Number(id)} />
+          </div>
         </div>
         <Title text={name} size="sm" className="mb-1 mt-3 font-bold" />
-        
+
         {/* Base Ingredients Description */}
-        {description && (
-          <p className="text-sm text-gray-400 mb-2 line-clamp-2">
-            {description}
-          </p>
-        )}
-        
+        {description && <p className="text-sm text-gray-400 mb-2 line-clamp-2">{description}</p>}
+
         {/* Ingredient Object Pills with Mini Images (Add-ons) */}
         {ingredients && ingredients.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-2 max-h-18 overflow-hidden">
@@ -106,7 +104,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 <span>{ingredient.name}</span>
               </div>
             ))}
-            
+
             {ingredients.length > 3 && (
               <div
                 className={cn(

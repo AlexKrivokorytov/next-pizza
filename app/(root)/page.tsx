@@ -18,8 +18,10 @@ interface SearchParams {
 export default async function Home({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const params = await searchParams;
 
-  const priceFrom = params.priceFrom && !isNaN(Number(params.priceFrom)) ? Number(params.priceFrom) : undefined;
-  const priceTo = params.priceTo && !isNaN(Number(params.priceTo)) ? Number(params.priceTo) : undefined;
+  const priceFrom =
+    params.priceFrom && !isNaN(Number(params.priceFrom)) ? Number(params.priceFrom) : undefined;
+  const priceTo =
+    params.priceTo && !isNaN(Number(params.priceTo)) ? Number(params.priceTo) : undefined;
   const sizesArr = params.sizes ? params.sizes.split(',').map(Number) : undefined;
   const pizzaTypesArr = params.pizzaTypes ? params.pizzaTypes.split(',').map(Number) : undefined;
   const ingredientsArr = params.ingredients ? params.ingredients.split(',').map(Number) : undefined;
@@ -33,8 +35,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
     ingredientsArr,
     sortBy,
   });
-
-
 
   return (
     <>

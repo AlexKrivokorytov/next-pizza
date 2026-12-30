@@ -71,7 +71,10 @@ export default function AdminLoading() {
         <CardContent>
           <div className="space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="flex items-center justify-between py-2 border-b last:border-0">
+              <div
+                key={i}
+                className="flex items-center justify-between py-2 border-b last:border-0"
+              >
                 <div className="space-y-1.5">
                   <Skeleton className="h-4 w-32" />
                   <Skeleton className="h-3 w-48" />

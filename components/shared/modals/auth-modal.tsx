@@ -68,7 +68,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         )}
       >
         <DialogTitle asChild>
-          <Title text={type === 'login' ? 'Sign In' : 'Register'} size="md" className="font-bold text-center mb-6" />
+          <Title
+            text={type === 'login' ? 'Sign In' : 'Register'}
+            size="md"
+            className="font-bold text-center mb-6"
+          />
         </DialogTitle>
         <div className="flex gap-2 mb-4 p-1 bg-muted/50 rounded-lg">
           <Button
@@ -89,7 +93,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           {type === 'register' && (
             <div>
-              <label className={cn('text-sm font-medium', isDarkPurple ? 'text-gray-300' : 'text-gray-700')}>Full Name</label>
+              <label
+                className={cn(
+                  'text-sm font-medium',
+                  isDarkPurple ? 'text-gray-300' : 'text-gray-700',
+                )}
+              >
+                Full Name
+              </label>
               <input
                 type="text"
                 value={fullName}
@@ -103,7 +114,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             </div>
           )}
           <div>
-            <label className={cn('text-sm font-medium', isDarkPurple ? 'text-gray-300' : 'text-gray-700')}>Email</label>
+            <label
+              className={cn(
+                'text-sm font-medium',
+                isDarkPurple ? 'text-gray-300' : 'text-gray-700',
+              )}
+            >
+              Email
+            </label>
             <input
               type="email"
               value={email}
@@ -116,7 +134,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             />
           </div>
           <div>
-            <label className={cn('text-sm font-medium', isDarkPurple ? 'text-gray-300' : 'text-gray-700')}>Password</label>
+            <label
+              className={cn(
+                'text-sm font-medium',
+                isDarkPurple ? 'text-gray-300' : 'text-gray-700',
+              )}
+            >
+              Password
+            </label>
             <input
               type="password"
               value={password}
@@ -134,7 +159,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           </Button>
           {type === 'login' && (
             <div className="text-center mt-2">
-              <span className={cn("text-sm", isDarkPurple ? "text-gray-400" : "text-gray-500")}>
+              <span className={cn('text-sm', isDarkPurple ? 'text-gray-400' : 'text-gray-500')}>
                 (Hint: Jane@example.com / 123456)
               </span>
             </div>

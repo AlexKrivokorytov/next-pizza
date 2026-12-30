@@ -28,11 +28,11 @@ export function CreateCategoryForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <label className="text-sm font-medium">Category Name</label>
-        <Input 
-          required 
-          value={name} 
-          onChange={e => setName(e.target.value)} 
-          placeholder="E.g. Desserts" 
+        <Input
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="E.g. Desserts"
         />
       </div>
       <Button type="submit" disabled={isSubmitting} className="w-full">

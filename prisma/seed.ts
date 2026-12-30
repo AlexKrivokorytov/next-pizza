@@ -34,20 +34,6 @@ async function up() {
         verified: new Date(Date.now()),
         role: 'USER',
       },
-      {
-        fullName: 'John Doe',
-        email: 'John@example.com',
-        password: hashSync('123456', 10),
-        verified: new Date(Date.now()),
-        role: 'ADMIN',
-      },
-      {
-        fullName: 'QuasarDev',
-        email: 'admin@quasardev.com',
-        password: hashSync('qwe22222', 10),
-        verified: new Date(Date.now()),
-        role: 'ADMIN',
-      },
     ],
   });
 
@@ -107,38 +93,38 @@ async function up() {
   productItems.push(
     generateProductItem({ productId: 1 }), // Omelet ham/mushrooms
     generateProductItem({ productId: 2 }), // Omelet pepperoni
-    { productId: 3, price: 2.50, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 3, price: 3.20, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 3, price: 3.80, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 3, price: 2.5, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 3, price: 3.2, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 3, price: 3.8, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
     generateProductItem({ productId: 4 }), // Denwich
-    { productId: 5, price: 3.50, size: 6 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 5, price: 4.80, size: 9 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 5, price: 5.90, size: 12 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 5, price: 3.5, size: 6 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 5, price: 4.8, size: 9 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 5, price: 5.9, size: 12 } as Prisma.ProductItemUncheckedCreateInput,
     generateProductItem({ productId: 6 }), // Potatoes
     generateProductItem({ productId: 7 }), // Dodster
     generateProductItem({ productId: 8 }), // Spicy Dodster
-    { productId: 9, price: 2.90, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 9, price: 3.90, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 10, price: 2.90, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 10, price: 3.90, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 11, price: 3.20, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 11, price: 4.20, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 12, price: 2.70, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 12, price: 3.70, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 13, price: 2.80, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 13, price: 3.50, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 13, price: 4.10, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 14, price: 2.80, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 14, price: 3.50, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 14, price: 4.10, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 15, price: 2.90, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 15, price: 3.60, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 15, price: 4.20, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 16, price: 1.90, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 16, price: 2.50, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 17, price: 2.50, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 17, price: 3.20, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
-    { productId: 17, price: 3.80, size: 500 } as Prisma.ProductItemUncheckedCreateInput
+    { productId: 9, price: 2.9, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 9, price: 3.9, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 10, price: 2.9, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 10, price: 3.9, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 11, price: 3.2, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 11, price: 4.2, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 12, price: 2.7, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 12, price: 3.7, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 13, price: 2.8, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 13, price: 3.5, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 13, price: 4.1, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 14, price: 2.8, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 14, price: 3.5, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 14, price: 4.1, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 15, price: 2.9, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 15, price: 3.6, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 15, price: 4.2, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 16, price: 1.9, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 16, price: 2.5, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 17, price: 2.5, size: 300 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 17, price: 3.2, size: 400 } as Prisma.ProductItemUncheckedCreateInput,
+    { productId: 17, price: 3.8, size: 500 } as Prisma.ProductItemUncheckedCreateInput,
   );
 
   await prisma.productItem.createMany({
@@ -151,16 +137,6 @@ async function up() {
         userId: 1,
         totalAmount: 0,
         token: '11111',
-      },
-      {
-        userId: 2,
-        totalAmount: 0,
-        token: '22222',
-      },
-      {
-        userId: 3,
-        totalAmount: 0,
-        token: '33333',
       },
     ],
   });
@@ -189,10 +165,16 @@ async function down() {
 
 async function main() {
   try {
+    // `--if-empty` keeps existing data: used by Docker Compose on every start.
+    if (process.argv.includes('--if-empty') && (await prisma.product.count()) > 0) {
+      console.log('Database already has data, skipping seed');
+      return;
+    }
     await down();
     await up();
   } catch (error) {
-    console.error('Error running migrations:', error);
+    console.error('Error seeding database:', error);
+    process.exitCode = 1;
   }
 }
 

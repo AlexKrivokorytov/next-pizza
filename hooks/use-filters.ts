@@ -68,13 +68,13 @@ export const useFilters = (): ReturnProps => {
   React.useEffect(() => {
     // If there are searchParams, the user came from a shared link or already has active filters.
     const hasSearchParams = Array.from(searchParams.keys()).length > 0;
-    
+
     if (!hasSearchParams) {
       try {
         const savedFiltersStr = localStorage.getItem('pizza-filters');
         if (savedFiltersStr) {
           const savedFilters = JSON.parse(savedFiltersStr);
-          
+
           if (savedFilters.ingredients) setSelectedIngredients(new Set(savedFilters.ingredients));
           if (savedFilters.sizes) setSizes(new Set(savedFilters.sizes));
           if (savedFilters.pizzaTypes) setPizzaTypes(new Set(savedFilters.pizzaTypes));
@@ -93,12 +93,12 @@ export const useFilters = (): ReturnProps => {
       isFirstRender.current = false;
       return;
     }
-    
+
     const filtersToSave = {
       ingredients: Array.from(selectedIngredients),
       sizes: Array.from(sizes),
       pizzaTypes: Array.from(pizzaTypes),
-      prices
+      prices,
     };
     localStorage.setItem('pizza-filters', JSON.stringify(filtersToSave));
   }, [selectedIngredients, sizes, pizzaTypes, prices]);
@@ -119,7 +119,7 @@ export const useFilters = (): ReturnProps => {
 
   // Toggle helpers
   const toggleIngredient = (value: string) => {
-    setSelectedIngredients(prev => {
+    setSelectedIngredients((prev) => {
       const next = new Set(prev);
       next.has(value) ? next.delete(value) : next.add(value);
       return next;
@@ -127,7 +127,7 @@ export const useFilters = (): ReturnProps => {
   };
 
   const toggleSizes = (value: string) => {
-    setSizes(prev => {
+    setSizes((prev) => {
       const next = new Set(prev);
       next.has(value) ? next.delete(value) : next.add(value);
       return next;
@@ -135,7 +135,7 @@ export const useFilters = (): ReturnProps => {
   };
 
   const togglePizzaTypes = (value: string) => {
-    setPizzaTypes(prev => {
+    setPizzaTypes((prev) => {
       const next = new Set(prev);
       next.has(value) ? next.delete(value) : next.add(value);
       return next;

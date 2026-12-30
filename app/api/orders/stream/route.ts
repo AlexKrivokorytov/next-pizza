@@ -25,6 +25,19 @@ export async function GET(req: NextRequest) {
     return new Response('Missing or invalid orderId', { status: 400 });
   }
 
+  const target = await prisma.order.findUnique({
+    where: { id: Number(orderId) },
+    select: { userId: true },
+  });
+
+  if (!target) {
+    return new Response('Order not found', { status: 404 });
+  }
+
+  if (session.user.role !== 'ADMIN' && target.userId !== Number(session.user.id)) {
+    return new Response('Forbidden', { status: 403 });
+  }
+
   const encoder = new TextEncoder();
   let lastStatus = '';
   let intervalId: ReturnType<typeof setInterval>;
@@ -41,11 +54,14 @@ export async function GET(req: NextRequest) {
       sendEvent({ type: 'connected', orderId: Number(orderId) });
 
       // Close the connection after 10 minutes to prevent resource leaks
-      timeoutId = setTimeout(() => {
-        sendEvent({ type: 'error', message: 'Connection timed out' });
-        clearInterval(intervalId);
-        controller.close();
-      }, 10 * 60 * 1000);
+      timeoutId = setTimeout(
+        () => {
+          sendEvent({ type: 'error', message: 'Connection timed out' });
+          clearInterval(intervalId);
+          controller.close();
+        },
+        10 * 60 * 1000,
+      );
 
       intervalId = setInterval(async () => {
         try {

@@ -1,114 +1,81 @@
-# Next Pizza v2.0 🍕
+# Next Pizza 🍕
 
-A premium full-stack pizza ordering platform built with modern web technologies. This project showcases **UI/UX Pro Max** aesthetics, **Clean Code** architecture, and **Node.js Backend Patterns** (OOP, Dependency Injection, Event Queues).
+Full-stack pizza ordering app: catalog with filters, pizza constructor, cart, checkout, customer profile and an admin panel.
 
-![Pizza Showcase](./public/logo.png)
+![Catalog](docs/screenshots/home.jpg)
 
-## Tech Stack
+<details>
+<summary>Pizza constructor</summary>
 
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Database**: PostgreSQL with [Prisma ORM v7](https://www.prisma.io/) + `@prisma/adapter-pg`
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com/) (Styled with UI/UX Pro Max tokens)
-- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
-- **Message Broker**: [RabbitMQ](https://www.rabbitmq.com/) + [BullMQ](https://docs.bullmq.io/)
-- **Authentication**: [NextAuth.js](https://next-auth.js.org/)
-- **Validation**: [Zod](https://zod.dev/)
+![Product page](docs/screenshots/product.jpg)
+
+</details>
 
 ## Features
 
-- **Product Catalog**: Browse pizzas, snacks, and drinks.
-- **Advanced Filtering**: Filter by price range, pizza size, dough type, and ingredients.
-- **Dynamic Sorting**: Sort products by popularity and price.
-- **Customizable Pizzas**: Build your own pizza by toggling individual ingredients.
-- **Shopping Cart**: Real-time cart updates and totals using Zustand.
-- **Secure Checkout**: Form validation with Zod and secure order placement.
-- **User Authentication**: Register and login securely using NextAuth.
-- **User Profile**: View past orders and manage account details, including delivery/payment defaults.
-- **Email Notifications**: Asynchronous background email delivery via RabbitMQ for profile updates and receipts.
+- Catalog with filtering by price, size, dough and ingredients, plus sorting
+- Pizza constructor with optional extras
+- Typo-tolerant search (Meilisearch, with a PostgreSQL fallback)
+- Cart persisted in the browser, checkout with server-side price calculation
+- Card payment through Stripe Checkout and webhooks; without Stripe keys orders are paid on delivery
+- Profile: order history, live order status, favourites, one-click reorder
+- Admin panel: products, ingredients, categories, orders, users and sales charts
+- Background email worker (BullMQ + Redis, Ethereal test SMTP)
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · PostgreSQL + Prisma 7 · NextAuth · Zod · Zustand · Tailwind CSS 4 · Redis · BullMQ · Meilisearch · Docker · GitHub Actions · Vitest
 
 ## Architecture
 
 ```mermaid
-graph TD;
-    Client[Next.js Client Components] --> Server[Next.js Server Actions / API Routes]
-    Server --> Auth[NextAuth.js]
-    Server --> Validation[Zod Validation]
-    Validation --> Service_Layer[UserService / EmailService / OrderService]
-    Service_Layer --> Prisma[Prisma v7 ORM]
-    Service_Layer -.-> Queue[(RabbitMQ / BullMQ)]
-    Queue --> Worker[Email Background Worker]
-    Prisma --> PG[(PostgreSQL)]
+graph LR
+    UI[React client] --> API[Route handlers and server actions]
+    API --> PG[(PostgreSQL)]
+    API --> Cache[(Redis: cache, rate limits)]
+    API --> Search[(Meilisearch)]
+    API --> Stripe[Stripe Checkout]
+    Stripe -- webhook --> API
+    API --> Queue[(BullMQ queue)]
+    Queue --> Worker[Email worker]
 ```
 
-## Getting Started
-
-### Prerequisites
-- Docker & Docker Compose
-- Node.js 22+ (for local development without Docker)
-
-### 1. Run with Docker Compose (Recommended)
-
-The easiest way to get the app running, including the database, RabbitMQ, and seed data.
+## Run with Docker
 
 ```bash
-docker-compose up -d --build
+docker compose up -d --build
 ```
-This will start:
-- **Web App**: `http://localhost:3000`
-- **PostgreSQL Database**: `localhost:5433`
-- **RabbitMQ**: `localhost:5672`
-- **Redis (for BullMQ)**: `localhost:6379`
-- **Meilisearch**: `localhost:7700`
-- **Background Worker**: Node.js worker consuming queue jobs.
 
-### 2. Local Development
+Open http://localhost:3000. A one-off `migrate` service creates the schema and loads demo data.
+Demo customer: `Jane@example.com` / `123456` (local seed data only).
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+## Local development
 
-2. Copy environment file:
-   ```bash
-   cp .env.example .env
-   # Make sure DATABASE_URL, REDIS_URL, etc., are properly set.
-   ```
+```bash
+cp .env.example .env
+docker compose up -d db redis meilisearch
+npm ci
+npx prisma generate
+npx prisma db push
+npm run prisma:seed
+npm run dev       # web app
+npm run worker    # email worker, in a second terminal
+```
 
-3. Generate Prisma Client & Push Schema:
-   ```bash
-   npx prisma generate
-   npx prisma db push
-   ```
+To open the admin panel, register and then run `npm run make-admin -- you@example.com`.
 
-4. Seed the database:
-   ```bash
-   npm run prisma:seed
-   ```
+## Security notes
 
-5. Run development server:
-   ```bash
-   npm run dev
-   ```
+- Prices and totals are computed on the server from the database; the client only sends product IDs and quantities.
+- Admin pages, server actions and API routes check the user's role.
+- Customers can read only their own orders.
+- Stripe webhooks are signature-verified; login and registration are rate-limited.
 
-6. Start Background Worker:
-   ```bash
-   npm run worker
-   ```
+## Checks
 
-## Design Patterns
-
-- **Clean Code & OOP**: All complex business logic is encapsulated in strongly-typed classes (e.g., `UserService`, `EmailService`) inside `lib/services/`.
-- **Background Jobs**: Heavy tasks like sending emails are offloaded to BullMQ/RabbitMQ to guarantee fast API responses.
-- **Centralized Providers**: All context providers grouped in `providers/index.tsx`.
-- **API Error Handling**: Uses a robust higher-order `withApiHandler` wrapper in `lib/api-handler.ts`.
-- **Driver Adapters**: Utilizing Prisma's newer `@prisma/adapter-pg` pattern for serverless edge compatibility.
-
-## CI/CD
-
-Configured via GitHub Actions:
-- Type checking (`tsc --noEmit`)
-- Linting (`eslint`)
-- Build verification
-- Docker `HEALTHCHECK` mapped to `/api/health`
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```

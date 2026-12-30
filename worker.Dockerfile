@@ -1,13 +1,14 @@
-FROM node:lts-alpine AS base
+FROM node:22-alpine AS base
 
 # Upgrade packages to patch vulnerabilities
 RUN apk update && apk upgrade --no-cache
 
 WORKDIR /app
+ENV NODE_OPTIONS="--no-deprecation"
 
 # Install dependencies
 COPY package.json package-lock.json* ./
-RUN npm install
+RUN npm ci
 
 # Copy prisma schema and generate client
 COPY prisma ./prisma

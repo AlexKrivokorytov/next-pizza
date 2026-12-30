@@ -8,7 +8,11 @@ import { UserService } from '../services/UserService';
 
 const profileSchema = z.object({
   fullName: z.string().min(2, 'Name must be at least 2 characters').optional(),
-  password: z.string().min(6, 'Password must be at least 6 characters').optional().or(z.literal('')),
+  password: z
+    .string()
+    .min(6, 'Password must be at least 6 characters')
+    .optional()
+    .or(z.literal('')),
   phone: z.string().optional().or(z.literal('')),
   address: z.string().optional().or(z.literal('')),
   defaultPaymentMethod: z.nativeEnum(PaymentMethod).optional(),

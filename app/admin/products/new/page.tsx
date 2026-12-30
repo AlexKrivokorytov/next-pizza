@@ -4,7 +4,7 @@ import { CreateProductForm } from './create-product-form';
 export default async function NewProductPage() {
   const categories = await prisma.category.findMany();
   const ingredients = await prisma.ingredient.findMany({
-    orderBy: { name: 'asc' }
+    orderBy: { name: 'asc' },
   });
 
   return (
@@ -14,10 +14,7 @@ export default async function NewProductPage() {
         <p className="text-muted-foreground mt-1">Add a new item to your menu.</p>
       </div>
 
-      <CreateProductForm 
-        categories={categories} 
-        ingredients={ingredients} 
-      />
+      <CreateProductForm categories={categories} ingredients={ingredients} />
     </div>
   );
 }

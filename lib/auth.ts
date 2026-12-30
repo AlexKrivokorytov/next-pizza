@@ -83,9 +83,14 @@ export const authOptions: AuthOptions = {
         if (!dbUser) {
           // If user deleted, invalidate token
           token.id = '';
+          token.email = '';
+          token.name = '';
+          token.role = 'USER';
         } else {
-          // Keep role updated
+          // Keep role, email, and name updated
           token.role = dbUser.role;
+          token.email = dbUser.email;
+          token.name = dbUser.fullName;
         }
       }
       return token;

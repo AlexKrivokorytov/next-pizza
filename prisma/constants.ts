@@ -145,7 +145,8 @@ export const products = [
     name: 'Dodster',
     imageUrl: '/products/dodster.webp',
     categoryId: 3,
-    description: 'Legendary hot roll with chicken, tomatoes, mozzarella, ranch sauce in thin wheat tortilla',
+    description:
+      'Legendary hot roll with chicken, tomatoes, mozzarella, ranch sauce in thin wheat tortilla',
   },
   {
     name: 'Spicy Dodster 🌶️🌶️',
@@ -213,24 +214,24 @@ export const products = [
 const ing = (names: string[]) => {
   const map: Record<string, number> = {
     'Cheese crust': 1,
-    'Mozzarella': 2,
+    Mozzarella: 2,
     'Cheddar and parmesan cheese': 3,
     'Jalapeno pepper': 4,
     'Tender chicken': 5,
-    'Mushrooms': 6,
-    'Ham': 7,
-    'Pepperoni': 8,
-    'Chorizo': 9,
+    Mushrooms: 6,
+    Ham: 7,
+    Pepperoni: 8,
+    Chorizo: 9,
     'Pickled cucumbers': 10,
     'Fresh tomatoes': 11,
     'Red onion': 12,
-    'Pineapple': 13,
+    Pineapple: 13,
     'Italian herbs': 14,
     'Sweet pepper': 15,
     'Bryndza cheese': 16,
-    'Meatballs': 17,
+    Meatballs: 17,
   };
-  return names.map(n => map[n]).filter(Boolean);
+  return names.map((n) => map[n]).filter(Boolean);
 };
 
 export const pizzasData = [
@@ -271,7 +272,14 @@ export const pizzasData = [
     imageUrl: '/pizzas/pepperoni_fresh.webp',
     categoryId: 1,
     description: 'Tender chicken, ham, pepperoni, chorizo, meatballs, mozzarella, barbecue sauce',
-    baseIngredientIds: ing(['Tender chicken', 'Ham', 'Pepperoni', 'Chorizo', 'Meatballs', 'Mozzarella']),
+    baseIngredientIds: ing([
+      'Tender chicken',
+      'Ham',
+      'Pepperoni',
+      'Chorizo',
+      'Meatballs',
+      'Mozzarella',
+    ]),
     addOnIds: ing(['Jalapeno pepper', 'Red onion', 'Cheese crust']),
   },
   {
@@ -294,8 +302,16 @@ export const pizzasData = [
     name: 'Mexican',
     imageUrl: '/pizzas/chorizo fresh.webp',
     categoryId: 1,
-    description: 'Tender chicken, spicy jalapeno, red onion, sweet pepper, tomatoes, mozzarella, salsa sauce',
-    baseIngredientIds: ing(['Tender chicken', 'Jalapeno pepper', 'Red onion', 'Sweet pepper', 'Fresh tomatoes', 'Mozzarella']),
+    description:
+      'Tender chicken, spicy jalapeno, red onion, sweet pepper, tomatoes, mozzarella, salsa sauce',
+    baseIngredientIds: ing([
+      'Tender chicken',
+      'Jalapeno pepper',
+      'Red onion',
+      'Sweet pepper',
+      'Fresh tomatoes',
+      'Mozzarella',
+    ]),
     addOnIds: ing(['Chorizo', 'Cheese crust', 'Bryndza cheese']),
   },
   {
@@ -303,23 +319,45 @@ export const pizzasData = [
     imageUrl: '/pizzas/cheese.webp',
     categoryId: 1,
     description: 'Mozzarella, cheddar, parmesan, bryndza, cream sauce, italian herbs',
-    baseIngredientIds: ing(['Mozzarella', 'Cheddar and parmesan cheese', 'Bryndza cheese', 'Italian herbs']),
+    baseIngredientIds: ing([
+      'Mozzarella',
+      'Cheddar and parmesan cheese',
+      'Bryndza cheese',
+      'Italian herbs',
+    ]),
     addOnIds: ing(['Cheese crust', 'Mushrooms', 'Pineapple']),
   },
   {
     name: 'Burger Pizza',
     imageUrl: '/pizzas/pepperoni_fresh.avif',
     categoryId: 1,
-    description: 'Meatballs, ham, pickled cucumbers, fresh tomatoes, red onion, mozzarella, burger sauce',
-    baseIngredientIds: ing(['Meatballs', 'Ham', 'Pickled cucumbers', 'Fresh tomatoes', 'Red onion', 'Mozzarella']),
+    description:
+      'Meatballs, ham, pickled cucumbers, fresh tomatoes, red onion, mozzarella, burger sauce',
+    baseIngredientIds: ing([
+      'Meatballs',
+      'Ham',
+      'Pickled cucumbers',
+      'Fresh tomatoes',
+      'Red onion',
+      'Mozzarella',
+    ]),
     addOnIds: ing(['Jalapeno pepper', 'Cheese crust', 'Pepperoni']),
   },
   {
     name: 'Veggie',
     imageUrl: '/pizzas/hypnotica.png',
     categoryId: 1,
-    description: 'Mushrooms, sweet pepper, fresh tomatoes, red onion, bryndza, mozzarella, italian herbs, tomato sauce',
-    baseIngredientIds: ing(['Mushrooms', 'Sweet pepper', 'Fresh tomatoes', 'Red onion', 'Bryndza cheese', 'Mozzarella', 'Italian herbs']),
+    description:
+      'Mushrooms, sweet pepper, fresh tomatoes, red onion, bryndza, mozzarella, italian herbs, tomato sauce',
+    baseIngredientIds: ing([
+      'Mushrooms',
+      'Sweet pepper',
+      'Fresh tomatoes',
+      'Red onion',
+      'Bryndza cheese',
+      'Mozzarella',
+      'Italian herbs',
+    ]),
     addOnIds: ing(['Jalapeno pepper', 'Cheese crust']),
   },
   {
@@ -350,16 +388,31 @@ export const pizzasData = [
     name: 'Bavarian',
     imageUrl: '/pizzas/pepperoni_fresh.avif',
     categoryId: 1,
-    description: 'Spicy chorizo, pickled cucumbers, red onion, fresh tomatoes, mustard sauce, mozzarella',
-    baseIngredientIds: ing(['Chorizo', 'Pickled cucumbers', 'Red onion', 'Fresh tomatoes', 'Mozzarella']),
+    description:
+      'Spicy chorizo, pickled cucumbers, red onion, fresh tomatoes, mustard sauce, mozzarella',
+    baseIngredientIds: ing([
+      'Chorizo',
+      'Pickled cucumbers',
+      'Red onion',
+      'Fresh tomatoes',
+      'Mozzarella',
+    ]),
     addOnIds: ing(['Ham', 'Meatballs', 'Jalapeno pepper']),
   },
   {
     name: 'Arriva',
     imageUrl: '/pizzas/chorizo fresh.webp',
     categoryId: 1,
-    description: 'Tender chicken, spicy chorizo, burger sauce, sweet pepper, red onion, tomatoes, mozzarella',
-    baseIngredientIds: ing(['Tender chicken', 'Chorizo', 'Sweet pepper', 'Red onion', 'Fresh tomatoes', 'Mozzarella']),
+    description:
+      'Tender chicken, spicy chorizo, burger sauce, sweet pepper, red onion, tomatoes, mozzarella',
+    baseIngredientIds: ing([
+      'Tender chicken',
+      'Chorizo',
+      'Sweet pepper',
+      'Red onion',
+      'Fresh tomatoes',
+      'Mozzarella',
+    ]),
     addOnIds: ing(['Cheese crust', 'Jalapeno pepper', 'Mushrooms']),
   },
   {
@@ -385,5 +438,5 @@ export const pizzasData = [
     description: 'Meatballs, pepperoni, tomatoes, mushrooms, mozzarella, tomato sauce',
     baseIngredientIds: ing(['Meatballs', 'Pepperoni', 'Fresh tomatoes', 'Mushrooms', 'Mozzarella']),
     addOnIds: ing(['Cheese crust', 'Jalapeno pepper', 'Red onion']),
-  }
+  },
 ];

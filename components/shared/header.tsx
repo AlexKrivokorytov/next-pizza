@@ -6,13 +6,14 @@ import { Container } from './container';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '../ui';
-import { ArrowRight, ShoppingCart, User, LayoutDashboard } from 'lucide-react';
+import { ArrowRight, ShoppingCart, User } from 'lucide-react';
 import { SearchInput } from './search-input';
 import { ThemeToggle } from './theme-toggle';
 import { useCartStore } from '@/store/cart';
 import { CartDropdown } from '../cart/cart-dropdown';
 import { AuthModal } from './modals/auth-modal';
-import { useSession, signOut } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { UserMenu } from './index';
 
 interface HeaderProps {
   className?: string;
@@ -55,27 +56,13 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
         <div className="flex items-center gap-3">
           <ThemeToggle />
           {session ? (
-            <div className="flex items-center gap-2">
-              {session.user?.role === 'ADMIN' && (
-                <Link href="/admin">
-                  <Button variant="outline" className="flex items-center gap-1 border-primary text-primary hover:bg-primary/10">
-                    <LayoutDashboard size={24} />
-                    Admin
-                  </Button>
-                </Link>
-              )}
-              <Link href="/profile">
-                <Button variant="outline" className="flex items-center gap-1">
-                  <User size={24} />
-                  Profile
-                </Button>
-              </Link>
-              <Button variant="ghost" onClick={() => signOut()}>
-                Log out
-              </Button>
-            </div>
+            <UserMenu />
           ) : (
-            <Button variant="outline" onClick={() => setIsAuthOpen(true)} className="flex items-center gap-1">
+            <Button
+              variant="outline"
+              onClick={() => setIsAuthOpen(true)}
+              className="flex items-center gap-1"
+            >
               <User size={24} />
               Sign in
             </Button>

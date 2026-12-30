@@ -42,25 +42,44 @@ export default async function AdminProductsPage() {
               <table className="w-full caption-bottom text-sm">
                 <thead className="[&_tr]:border-b">
                   <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Image</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Name</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Category</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Variants</th>
-                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Price From</th>
-                    <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">Actions</th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Image
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Name
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Category
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Variants
+                    </th>
+                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                      Price From
+                    </th>
+                    <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="[&_tr:last-child]:border-0">
                   {products.map((product) => {
-                    const lowestPrice = product.items.length > 0 
-                      ? Math.min(...product.items.map(i => i.price)) 
-                      : 0;
+                    const lowestPrice =
+                      product.items.length > 0 ? Math.min(...product.items.map((i) => i.price)) : 0;
 
                     return (
-                      <tr key={product.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                      <tr
+                        key={product.id}
+                        className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+                      >
                         <td className="p-4 align-middle">
                           <div className="relative h-12 w-12 rounded-md overflow-hidden bg-secondary">
-                            <Image src={product.imageUrl} alt={product.name} fill className="object-cover" />
+                            <Image
+                              src={product.imageUrl}
+                              alt={product.name}
+                              fill
+                              className="object-cover"
+                            />
                           </div>
                         </td>
                         <td className="p-4 align-middle font-medium">{product.name}</td>

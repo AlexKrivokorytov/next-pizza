@@ -18,7 +18,7 @@ export function SyncSearchButton() {
 
     try {
       const res = await fetch('/api/admin/sync-search', { method: 'POST' });
-      const data = await res.json() as { synced?: number; message?: string; error?: string };
+      const data = (await res.json()) as { synced?: number; message?: string; error?: string };
 
       if (res.ok) {
         setResult(`✅ Synced ${data.synced} products to search index`);

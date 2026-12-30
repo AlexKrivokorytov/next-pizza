@@ -91,9 +91,7 @@ export const CartDropdown: React.FC<CartDropdownProps> = ({ isOpen, onClose }) =
                       size="icon"
                       variant="ghost"
                       className="h-7 w-7"
-                      onClick={() =>
-                        updateQuantity(item.id, Math.max(1, item.quantity - 1))
-                      }
+                      onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
                     >
                       <Minus size={16} />
                     </Button>
@@ -128,7 +126,7 @@ export const CartDropdown: React.FC<CartDropdownProps> = ({ isOpen, onClose }) =
                 <span className="font-bold">${totalAmount.toFixed(2)}</span>
               </div>
 
-              <Button 
+              <Button
                 className="w-full"
                 onClick={() => {
                   onClose();

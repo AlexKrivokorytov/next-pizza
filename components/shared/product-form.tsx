@@ -22,10 +22,12 @@ export const ProductForm: React.FC<ProductFormProps> = ({ product, onSubmit, cla
   const onSubmitPizza = (itemId: number, ingredientIds: number[]) => {
     const itemInfo = product.items.find((i: ProductItem) => i.id === itemId);
     if (!itemInfo) return;
-    
-    const selectedIngredients = product.ingredients.filter((i: Ingredient) => ingredientIds.includes(i.id));
+
+    const selectedIngredients = product.ingredients.filter((i: Ingredient) =>
+      ingredientIds.includes(i.id),
+    );
     const price = calcTotalPizzaPrice(itemInfo, new Set(ingredientIds), product.ingredients);
-    
+
     addItem({
       id: crypto.randomUUID(),
       productItemId: itemId,
@@ -33,7 +35,11 @@ export const ProductForm: React.FC<ProductFormProps> = ({ product, onSubmit, cla
       imageUrl: product.imageUrl,
       price,
       quantity: 1,
-      ingredients: selectedIngredients.map((i: Ingredient) => ({ id: i.id, name: i.name, price: i.price }))
+      ingredients: selectedIngredients.map((i: Ingredient) => ({
+        id: i.id,
+        name: i.name,
+        price: i.price,
+      })),
     });
     onSubmit?.();
   };

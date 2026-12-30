@@ -45,7 +45,14 @@ export default async function AdminDashboardPage() {
     prisma.user.count(),
     prisma.product.count(),
     prisma.order.findMany({
-      select: { id: true, fullName: true, totalAmount: true, status: true, email: true, createdAt: true },
+      select: {
+        id: true,
+        fullName: true,
+        totalAmount: true,
+        status: true,
+        email: true,
+        createdAt: true,
+      },
       orderBy: { id: 'desc' },
     }),
   ]);
@@ -159,7 +166,10 @@ export default async function AdminDashboardPage() {
         <CardContent>
           <div className="space-y-4">
             {recentOrders.map((order) => (
-              <div key={order.id} className="flex items-center justify-between py-2 border-b last:border-0">
+              <div
+                key={order.id}
+                className="flex items-center justify-between py-2 border-b last:border-0"
+              >
                 <div className="space-y-0.5">
                   <p className="text-sm font-medium leading-none">{order.fullName}</p>
                   <p className="text-sm text-muted-foreground">{order.email}</p>

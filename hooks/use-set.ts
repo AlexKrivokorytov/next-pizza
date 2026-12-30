@@ -37,7 +37,7 @@ export function useSet<K>(initialSet = new Set<K>()): [Set<K>, UseSetActions<K>]
       reset: () => setSet(initialSet),
       has: (item: K) => set.has(item),
     }),
-    [set, initialSet]
+    [set, initialSet],
   );
 
   return [set, actions];

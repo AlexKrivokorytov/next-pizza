@@ -7,11 +7,14 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "prisma:push": "prisma db push",
     "prisma:studio": "prisma studio",
-    "prisma:seed": "tsx --env-file=.env prisma/seed.ts",
-    "worker": "tsx workers/email.ts"
+    "prisma:seed": "tsx prisma/seed.ts",
+    "worker": "tsx workers/email.ts",
+    "make-admin": "tsx scripts/make-admin.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
@@ -26,20 +29,20 @@
     "@react-email/render": "^2.0.8",
     "@tailwindcss/postcss": "^4.3.0",
     "@types/pg": "^8.20.0",
-    "amqplib": "^2.0.1",
     "axios": "^1.17.0",
     "bcrypt": "^6.0.0",
     "bullmq": "^5.78.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "framer-motion": "^12.40.0",
     "ioredis": "^5.11.0",
     "lodash": "^4.18.1",
     "lucide-react": "^1.17.0",
     "meilisearch": "^0.58.0",
-    "next": "16.2.7",
+    "next": "^16.5.3",
     "next-auth": "^4.24.14",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^11.4.1",
     "pg": "^8.21.0",
     "qs": "^6.15.2",
     "react": "^19.2.7",
@@ -53,23 +56,24 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
-    "@types/amqplib": "^0.10.8",
     "@types/bcrypt": "^6.0.0",
     "@types/lodash": "^4.17.24",
     "@types/node": "^25",
-    "@types/nodemailer": "^8.0.0",
     "@types/qs": "^6.15.1",
     "@types/react": "^19.2.16",
     "@types/react-dom": "^19.2.3",
-    "autoprefixer": "^10.5.0",
-    "eslint-config-next": "^16.2.7",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8",
     "prettier": "3.8.3",
     "prisma": "^7.8.0",
-    "puppeteer": "^25.1.0",
     "tailwindcss": "^4.3.0",
     "tsx": "^4.22.4",
-    "typescript": "^6"
+    "typescript": "^6",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "next-auth": {
+      "nodemailer": "$nodemailer"
+    }
   }
 }

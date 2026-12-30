@@ -35,14 +35,23 @@ export default async function AdminCategoriesPage() {
                   <table className="w-full caption-bottom text-sm">
                     <thead className="[&_tr]:border-b">
                       <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">ID</th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Name</th>
-                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Products Count</th>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          ID
+                        </th>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          Name
+                        </th>
+                        <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                          Products Count
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="[&_tr:last-child]:border-0">
                       {categories.map((category) => (
-                        <tr key={category.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                        <tr
+                          key={category.id}
+                          className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+                        >
                           <td className="p-4 align-middle font-medium">#{category.id}</td>
                           <td className="p-4 align-middle font-bold">{category.name}</td>
                           <td className="p-4 align-middle">{category.products.length} products</td>

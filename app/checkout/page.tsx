@@ -8,6 +8,8 @@ import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import Image from 'next/image';
+import { useSession } from 'next-auth/react';
+import { useProfileAutofill } from '@/hooks/use-profile-autofill';
 
 /**
  * Checkout page component.
@@ -29,7 +31,23 @@ export default function CheckoutPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [placedOrderId, setPlacedOrderId] = useState<number | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+
+  const { data: session } = useSession();
+  const profile = useProfileAutofill();
+
+  React.useEffect(() => {
+    if (profile) {
+      setFormData((prev) => ({
+        fullName: prev.fullName || profile.fullName || '',
+        email: prev.email || profile.email || '',
+        phone: prev.phone || profile.phone || '',
+        address: prev.address || profile.address || '',
+        comment: prev.comment,
+      }));
+    }
+  }, [profile]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -48,7 +66,6 @@ export default function CheckoutPage() {
         body: JSON.stringify({
           ...formData,
           items,
-          totalAmount,
         }),
       });
 
@@ -56,11 +73,11 @@ export default function CheckoutPage() {
 
       if (!response.ok) {
         if (data.errors) {
-          // Zod format: { fieldName: { _errors: ['message'] } }
+          // Zod tree format: { fieldName: { errors: ['message'] } }
           const formattedErrors: Record<string, string[]> = {};
-          Object.keys(data.errors).forEach(key => {
-            if (key !== '_errors' && data.errors[key]._errors) {
-              formattedErrors[key] = data.errors[key]._errors;
+          Object.keys(data.errors).forEach((key) => {
+            if (data.errors[key].errors?.length) {
+              formattedErrors[key] = data.errors[key].errors;
             }
           });
           setFieldErrors(formattedErrors);
@@ -71,11 +88,11 @@ export default function CheckoutPage() {
 
       // Clear the cart on success
       clearCart();
-      
+
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;
       } else {
-        router.push('/profile'); // Fallback redirect
+        setPlacedOrderId(data.orderId); // Pay on delivery: no payment redirect
       }
     } catch (err: any) {
       setError(err.message || 'Something went wrong');
@@ -83,6 +100,18 @@ export default function CheckoutPage() {
       setIsSubmitting(false);
     }
   };
+
+  if (placedOrderId) {
+    return (
+      <Container className="mt-10 max-w-200 text-center">
+        <Title text={`Order #${placedOrderId} accepted`} size="lg" className="font-extrabold mb-8" />
+        <p className="text-xl text-gray-500 mb-6">Pay on delivery. Thank you!</p>
+        <Button onClick={() => router.push('/')} size="lg">
+          Back to menu
+        </Button>
+      </Container>
+    );
+  }
 
   if (items.length === 0) {
     return (
@@ -115,7 +144,9 @@ export default function CheckoutPage() {
             <form id="checkout-form" onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label htmlFor="fullName" className="text-sm font-medium">Full Name</label>
+                  <label htmlFor="fullName" className="text-sm font-medium">
+                    Full Name
+                  </label>
                   <Input
                     id="fullName"
                     name="fullName"
@@ -129,7 +160,9 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium">Email</label>
+                  <label htmlFor="email" className="text-sm font-medium">
+                    Email
+                  </label>
                   <Input
                     id="email"
                     name="email"
@@ -144,7 +177,9 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="phone" className="text-sm font-medium">Phone Number</label>
+                  <label htmlFor="phone" className="text-sm font-medium">
+                    Phone Number
+                  </label>
                   <Input
                     id="phone"
                     name="phone"
@@ -159,7 +194,9 @@ export default function CheckoutPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="address" className="text-sm font-medium">Delivery Address</label>
+                  <label htmlFor="address" className="text-sm font-medium">
+                    Delivery Address
+                  </label>
                   <Input
                     id="address"
                     name="address"
@@ -174,7 +211,9 @@ export default function CheckoutPage() {
                 </div>
               </div>
               <div className="space-y-2 pt-2">
-                <label htmlFor="comment" className="text-sm font-medium">Order Comment (Optional)</label>
+                <label htmlFor="comment" className="text-sm font-medium">
+                  Order Comment (Optional)
+                </label>
                 <textarea
                   id="comment"
                   name="comment"
@@ -185,6 +224,11 @@ export default function CheckoutPage() {
                 />
               </div>
             </form>
+            {session && profile?.address && (
+              <p className="text-xs text-muted-foreground mt-4 text-center bg-muted/50 py-1.5 rounded-md border">
+                ✨ Delivery details auto-filled from your profile
+              </p>
+            )}
           </div>
         </div>
 
